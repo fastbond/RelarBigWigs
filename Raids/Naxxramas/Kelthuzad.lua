@@ -3,7 +3,7 @@ local module, L = BigWigs:ModuleDeclaration("Kel'Thuzad", "Naxxramas")
 
 module.revision = 20051
 module.enabletrigger = module.translatedName
-module.toggleoptions = {"frostbolt", -1, "frostblast", "icon", "proximity", "fissure", "mindControl", -1, "detonate", "detonateicon", -1 ,"guardians", -1, "addcount", "phase", "bosskill"}
+module.toggleoptions = {"frostbolt", -1, "frostblast", "icon", "proximity", "fissure", "mindControl", "mcbuffremove", -1, "detonate", "detonateicon", -1 ,"guardians", -1, "addcount", "phase", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
 	cmd = "Kelthuzad",
@@ -21,6 +21,10 @@ L:RegisterTranslations("enUS", function() return {
 	mindControl_cmd = "mindControl",
 	mindControl_name = "Mind Control",
 	mindControl_desc = "Alerts when people are mind controlled.",
+
+	mcbuffremove_cmd = "mcbuffremove",
+	mcbuffremove_name = "MC Buff Removal",
+	mcbuffremove_desc = "Enable automatic buff removal when you are mind controlled.",
 
 	fissure_cmd = "fissure",
 	fissure_name = "Shadow Fissure",
@@ -237,6 +241,7 @@ end
 function module:OnDisengage()
 	self:RemoveProximity()
 	BigWigsFrostBlast:FBClose()
+	if BigWigsMindControl then BigWigsMindControl:Disengage() end
 end
 
 function module:MINIMAP_ZONE_CHANGED(msg)
@@ -374,6 +379,9 @@ function module:Phase2()
 	if self.db.profile.mindControl then
 		self:DelayedIntervalBar(timer.phase2, L["mc_bar"], timer.firstMindControl[1], timer.firstMindControl[2], icon.mindControl, true, "red")
 		self:DelayedMessage(timer.firstMindControl[1]  + timer.phase2 - 5, L["phase2_mc_warning"], "Important")
+	end
+	if self.db.profile.mcbuffremove and BigWigsMindControl then
+		BigWigsMindControl:Engage()
 	end
 	if self.db.profile.detonate then
 		self:DelayedBar(timer.phase2, L["detonate_possible_bar"], timer.firstDetonate, icon.detonate, true, "yellow")

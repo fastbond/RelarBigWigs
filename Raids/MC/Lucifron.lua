@@ -4,7 +4,7 @@ local module, L = BigWigs:ModuleDeclaration("Lucifron", "Molten Core")
 module.revision = 20057
 module.enabletrigger = module.translatedName
 
-module.toggleoptions = {"bigicon", "sounds", "adds", "curse", "doom", "icon", "shock", "mc", "bosskill"}
+module.toggleoptions = {"bigicon", "sounds", "adds", "curse", "doom", "icon", "shock", "mc", "mcbuffremove", "bosskill"}
 
 module.defaultDB = {
 	adds = false,
@@ -20,6 +20,10 @@ L:RegisterTranslations("enUS", function() return {
 	mc_cmd = "mc",
 	mc_name = "Dominate Mind",
 	mc_desc = "Alert when someone is mind controlled.",
+
+	mcbuffremove_cmd = "mcbuffremove",
+	mcbuffremove_name = "MC Buff Removal",
+	mcbuffremove_desc = "Remove dangerous buffs when mind controlled.",
 
 	curse_cmd = "curse",
 	curse_name = "Lucifron's Curse alert",
@@ -132,6 +136,9 @@ function module:OnSetup()
 end
 
 function module:OnEngage()
+	if self.db.profile.mcbuffremove and BigWigsMindControl then
+		BigWigsMindControl:Engage()
+	end
 	if self.db.profile.curse then
 		self:DelayedMessage(timer.curse - 5, L["curse_warn_soon"], "Attention", nil, nil, true)
 		self:Bar(L["curse_bar"], timer.curse, icon.curse)
@@ -147,6 +154,7 @@ function module:OnEngage()
 end
 
 function module:OnDisengage()
+	if BigWigsMindControl then BigWigsMindControl:Disengage() end
 end
 
 function module:Event(msg)

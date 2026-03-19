@@ -30,6 +30,10 @@ L:RegisterTranslations("enUS", function() return {
 	mc_name = "Mind Control Alert",
 	mc_desc = "Warn for Mind Control",
 
+	mcbuffremove_cmd = "mcbuffremove",
+	mcbuffremove_name = "MC Buff Removal",
+	mcbuffremove_desc = "Remove dangerous buffs when mind controlled.",
+
 	split_cmd = "split",
 	split_name = "Split Alert",
 	split_desc = "Warn before Splitting",
@@ -69,7 +73,7 @@ L:RegisterTranslations("deDE", function() return {
 -- module variables
 module.revision = 20006
 module.enabletrigger = module.translatedName
-module.toggleoptions = {"mc", "bosskill"}
+module.toggleoptions = {"mc", "mcbuffremove", "bosskill"}
 
 -- locals
 local timer = {
@@ -107,9 +111,13 @@ function module:OnSetup()
 end
 
 function module:OnEngage()
+	if self.db.profile.mcbuffremove and BigWigsMindControl then
+		BigWigsMindControl:Engage()
+	end
 end
 
 function module:OnDisengage()
+	if BigWigsMindControl then BigWigsMindControl:Disengage() end
 end
 
 

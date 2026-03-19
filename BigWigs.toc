@@ -79,6 +79,7 @@ Plugins\Tranq.lua
 Plugins\Version.lua
 Plugins\WarningSign.lua
 Plugins\WorldBuffs.lua
+Plugins\MindControl.lua
 
 Raids\ZG\Arlokk.lua
 Raids\ZG\Jeklik.lua

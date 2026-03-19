@@ -2,7 +2,7 @@ local module, L = BigWigs:ModuleDeclaration("Qiraji Mindslayer", "Ahn'Qiraj")
 
 module.revision = 20046
 module.enabletrigger = module.translatedName
-module.toggleoptions = {"mc", "mindflay"}
+module.toggleoptions = {"mc", "mcbuffremove", "mindflay"}
 module.trashMod = true
 
 L:RegisterTranslations("enUS", function() return {
@@ -11,6 +11,10 @@ L:RegisterTranslations("enUS", function() return {
 	mc_cmd = "mc",
 	mc_name = "Mind Control Alert",
 	mc_desc = "Warn for Mind Control",
+
+	mcbuffremove_cmd = "mcbuffremove",
+	mcbuffremove_name = "MC Buff Removal",
+	mcbuffremove_desc = "Remove dangerous buffs when mind controlled.",
 	
 	mindflay_cmd = "mindflay",
 	mindflay_name = "Mind Flay Alert",
@@ -70,9 +74,13 @@ end
 
 function module:OnEngage()
 	diesoon = false
+	if self.db.profile.mcbuffremove and BigWigsMindControl then
+		BigWigsMindControl:Engage()
+	end
 end
 
 function module:OnDisengage()
+	if BigWigsMindControl then BigWigsMindControl:Disengage() end
 end
 
 

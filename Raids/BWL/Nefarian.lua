@@ -4,7 +4,7 @@ local victor = AceLibrary("Babble-Boss-2.2")["Lord Victor Nefarius"]
 
 module.revision = 20042
 module.enabletrigger = {boss, victor}
-module.toggleoptions = {"bigicon", "sounds", "curse", "mc", "icon", "shadowflame", "fear", "classcall", "otherwarn", "bosskill"}
+module.toggleoptions = {"bigicon", "sounds", "curse", "mc", "mcbuffremove", "icon", "shadowflame", "fear", "classcall", "otherwarn", "bosskill"}
 
 L:RegisterTranslations("enUS", function() return {
 	cmd = "Nefarian",
@@ -36,6 +36,10 @@ L:RegisterTranslations("enUS", function() return {
 	mc_cmd = "mc",
 	mc_name = "Mind Control Alert",
 	mc_desc = "Warn for Mind Control",
+
+	mcbuffremove_cmd = "mcbuffremove",
+	mcbuffremove_name = "MC Buff Removal",
+	mcbuffremove_desc = "Remove dangerous buffs when mind controlled.",
 	
 	bigicon_cmd = "bigicon",
 	bigicon_name = "BigIcon alert for Sheep on MC and Fear",
@@ -212,9 +216,13 @@ function module:OnEngage()
 	self:Bar(L["Mob_Spawn"], timer.mobspawn, icon.mobspawn)
 	self:TriggerEvent("BigWigs_StartCounterBar", self, L["Drakonids dead"], nefCounterMax, "Interface\\Icons\\inv_egg_01")
 	self:TriggerEvent("BigWigs_SetCounterBar", self, L["Drakonids dead"], (nefCounterMax - 0.1))
+	if self.db.profile.mcbuffremove and BigWigsMindControl then
+		BigWigsMindControl:Engage()
+	end
 end
 
 function module:OnDisengage()
+	if BigWigsMindControl then BigWigsMindControl:Disengage() end
 end
 
 function module:CHAT_MSG_COMBAT_HOSTILE_DEATH(msg)

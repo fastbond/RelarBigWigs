@@ -98,12 +98,14 @@ local buffsToRemoveSet = {
 --      Showing the frame starts checking; hiding it stops checking.
 -----------------------------------------------------------------------
 -- TODO: Can use Aura events to toggle the OnUpdate checks
+-- TODO: PLAYER_REGEN_ENABLED to guarantee disabled when out of combat?
+-- TODO: Remove prints
 local checkFrame = CreateFrame("Frame", "BigWigsMindControlFrame")
 checkFrame:Hide()
 local elapsed = 0
 checkFrame:SetScript("OnUpdate", function()
 	elapsed = elapsed + arg1
-	if elapsed >= 0.5 then
+	if elapsed >= 0.1 then
 		elapsed = 0
 		BigWigsMindControl:CheckMindControl()
 	end
